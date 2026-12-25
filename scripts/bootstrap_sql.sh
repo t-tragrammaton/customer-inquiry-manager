@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Creates the inquiries table and grants INSERT to the Function App managed identity.
+# Recreates the Inventory table, inserts mock rows, and grants SELECT to the Function App managed identity.
 # Requires: az login, sqlcmd, and Microsoft Entra admin rights on the SQL server.
 
 RESOURCE_GROUP="${1:-}"

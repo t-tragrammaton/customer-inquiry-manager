@@ -4,6 +4,7 @@ __pycache__/
 .python_packages/
 local.settings.json
 local_inquiries.db
+local_inventory.db
 .env
 .azure/
 .pytest_cache/
