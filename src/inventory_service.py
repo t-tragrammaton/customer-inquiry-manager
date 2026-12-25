@@ -153,13 +153,15 @@ def _sql_configured() -> bool:
 
 
 def _local_db_path() -> str:
-    return os.getenv("LOCAL_SQLITE_PATH", os.path.join(os.getcwd(), "local_inventory.db"))
+    return os.getenv(
+        "LOCAL_INVENTORY_SQLITE_PATH",
+        os.path.join(os.getcwd(), "local_inventory.db"),
+    )
 
 
 def seed_sqlite(path: str | None = None) -> str:
     db_path = path or _local_db_path()
     with sqlite3.connect(db_path) as connection:
-        connection.execute("DROP TABLE IF EXISTS CustomerInquiries")
         connection.execute("DROP TABLE IF EXISTS Inventory")
         connection.execute(
             """

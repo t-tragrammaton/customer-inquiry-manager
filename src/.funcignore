@@ -1,5 +1,6 @@
 .venv
 __pycache__
 local.settings.json
+local_inquiries.db
 local_inventory.db
 .python_packages

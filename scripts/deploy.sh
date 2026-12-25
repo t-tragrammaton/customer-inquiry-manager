@@ -51,7 +51,7 @@ if command -v func >/dev/null 2>&1; then
 else
   echo "Azure Functions Core Tools (func) not found. Zip-deploying instead."
   ZIP_PATH="$(mktemp --suffix=.zip)"
-  zip -r "${ZIP_PATH}" . -x ".venv/*" "__pycache__/*" "local.settings.json" "local_inventory.db"
+  zip -r "${ZIP_PATH}" . -x ".venv/*" "__pycache__/*" "local.settings.json" "local_inquiries.db" "local_inventory.db"
   az functionapp deployment source config-zip --resource-group "${RESOURCE_GROUP}" --name "${FUNCTION_APP}" --src "${ZIP_PATH}"
   rm -f "${ZIP_PATH}"
 fi
@@ -61,6 +61,9 @@ echo "Bootstrapping Azure SQL..."
 "${ROOT_DIR}/scripts/bootstrap_sql.sh" "${RESOURCE_GROUP}"
 
 echo
-echo "Inventory timer runs every 5 minutes."
-echo "Search Application Insights traces for: Inventory prediction"
+echo "Authorize the Office 365 connection before High-priority alerts can send mail:"
+echo "  Azure Portal -> ${RESOURCE_GROUP} -> office365-inquiry -> Edit API connection -> Authorize"
+echo
 echo "Function host: https://$(az deployment group show -g "${RESOURCE_GROUP}" -n main --query properties.outputs.functionAppHostName.value -o tsv)"
+echo "POST /api/inquiries with a function key."
+echo "Inventory timer runs every 5 minutes. Search Application Insights traces for: Inventory prediction"

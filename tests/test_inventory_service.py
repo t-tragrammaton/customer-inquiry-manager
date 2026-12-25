@@ -23,7 +23,7 @@ def local_demo_env(tmp_path, monkeypatch):
     db_path = tmp_path / "inventory.db"
     monkeypatch.setenv("FORCE_MOCK_AI", "true")
     monkeypatch.setenv("ALLOW_LOCAL_STORE", "true")
-    monkeypatch.setenv("LOCAL_SQLITE_PATH", str(db_path))
+    monkeypatch.setenv("LOCAL_INVENTORY_SQLITE_PATH", str(db_path))
     monkeypatch.delenv("AZURE_OPENAI_ENDPOINT", raising=False)
     monkeypatch.delenv("AZURE_SQL_SERVER", raising=False)
     monkeypatch.delenv("AZURE_SQL_DATABASE", raising=False)
@@ -62,4 +62,4 @@ def test_scan_logs_json_predictions(caplog):
     assert len(logged) == 3
     payload = json.loads(logged[0].split("Inventory prediction: ", 1)[1])
     assert set(payload) == {"item", "days_until_stockout", "recommended_reorder"}
-    assert os.path.exists(os.environ["LOCAL_SQLITE_PATH"])
+    assert os.path.exists(os.environ["LOCAL_INVENTORY_SQLITE_PATH"])
